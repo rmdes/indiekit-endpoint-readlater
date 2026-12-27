@@ -1,6 +1,6 @@
 {
   "name": "@rmdes/indiekit-endpoint-readlater",
-  "version": "1.0.8",
+  "version": "1.1.0",
   "description": "Read It Later endpoint for Indiekit. Save URLs from any context for later consumption.",
   "keywords": [
     "indiekit",
@@ -24,12 +24,15 @@
   },
   "license": "MIT",
   "engines": {
-    "node": ">=20"
+    "node": ">=22.1"
   },
   "type": "module",
   "main": "index.js",
   "exports": {
     ".": "./index.js"
+  },
+  "scripts": {
+    "test": "node --test \"test/*.test.js\""
   },
   "files": [
     "lib",
