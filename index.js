@@ -5,7 +5,6 @@ import express from "express";
 
 import { readlaterController } from "./lib/controllers/readlater.js";
 import { readlaterApiController } from "./lib/controllers/api.js";
-import { createIndexes } from "./lib/storage/items.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
@@ -55,27 +54,25 @@ export default class ReadLaterEndpoint {
 
   /**
    * Public routes (no authentication required)
-   * Read-only JSON API for the frontend page
+   * Read-only data for the frontend page
    */
   get routesPublic() {
     publicRouter.get("/api/items", readlaterApiController.listItems);
     publicRouter.get("/api/sources", readlaterApiController.listSources);
+    publicRouter.get("/feed.json", readlaterApiController.feed);
     return publicRouter;
   }
 
   init(Indiekit) {
     console.info("[ReadLater] Initializing read-it-later plugin");
 
-    Indiekit.addCollection("readlater_items");
+    Indiekit.addCollection("readlater_items", [
+      { key: { url: 1 }, unique: true },
+      { key: { savedAt: 1 } },
+    ]);
     Indiekit.addEndpoint(this);
 
     // Store mount path in application config for other plugins to detect
     Indiekit.config.application.readlaterEndpoint = this.mountPath;
-
-    if (Indiekit.database) {
-      createIndexes(Indiekit).catch((error) => {
-        console.warn("[ReadLater] Index creation failed:", error.message);
-      });
-    }
   }
 }
